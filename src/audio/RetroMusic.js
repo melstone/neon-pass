@@ -24,6 +24,7 @@ export class RetroMusic {
     this._streamUrls = [];
     this._wantPlay = false;
     this._radioToken = 0;
+    this._activeMusicId = null;
   }
 
   isMuted() {
@@ -175,8 +176,14 @@ export class RetroMusic {
     }
   }
 
+  /** True once music was started and should keep going across UI / race. */
+  isActive() {
+    return !!this._wantPlay;
+  }
+
   stop() {
     this._wantPlay = false;
+    this._activeMusicId = null;
     this._stopRadio();
     this._applyGain();
   }
@@ -184,6 +191,31 @@ export class RetroMusic {
   async applySelection(entry) {
     if (!entry) entry = getSelectedMusic();
     const mode = entry.mode || 'off';
+    const id = entry.id;
+
+    // Keep the same station/synth playing when switching tabs or entering race
+    if (id === this._activeMusicId && this._wantPlay) {
+      if (mode === 'radio') {
+        if (this._audioEl && !this._audioEl.paused) {
+          this._applyGain();
+          return;
+        }
+        // Same station, but autoplay was blocked / stream dropped — resume once
+        this._applyGain();
+        await this._startRadio();
+        return;
+      }
+      if (mode === 'synth' && this.mode === 'synth') {
+        this._applyGain();
+        return;
+      }
+      if (mode === 'off' && this.mode === 'off') {
+        this._applyGain();
+        return;
+      }
+    }
+
+    this._activeMusicId = id;
     this.mode = mode;
 
     if (mode === 'radio') {

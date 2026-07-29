@@ -1,5 +1,5 @@
 /** @typedef {'GARAGE_MENU' | 'RACE_GAMEPLAY'} AppView */
-/** @typedef {'round' | 'atmosphere' | 'car' | 'track' | 'view'} GarageTab */
+/** @typedef {'atmosphere' | 'car' | 'track'} GarageTab */
 
 /** @type {{ view: AppView, garageTab: GarageTab, selectedCarId: string, trackId: string, musicId: string, listeners: Set<Function> }} */
 const state = {
@@ -7,34 +7,34 @@ const state = {
   garageTab: 'car',
   selectedCarId: 'military-green',
   trackId: localStorage.getItem('neon-pass-track') || 'dusk',
-  musicId: localStorage.getItem('neon-pass-music') || 'synth',
+  musicId: localStorage.getItem('neon-pass-music') || 'u80s',
   listeners: new Set(),
 };
 
 export const CAR_CATALOG = [
   {
     id: 'military-green',
-    label: 'GRAY',
+    label: 'СЕРЫЙ',
     variant: 'military',
   },
   {
     id: 'silver-coupe',
-    label: 'GRAY',
+    label: 'КУПЕ',
     variant: 'silver',
   },
   {
     id: 'red-racing',
-    label: 'RED RACING',
+    label: 'КРАСНЫЙ',
     variant: 'red',
   },
   {
     id: 'blue-drift',
-    label: 'GREY TRUCK',
+    label: 'ГРУЗОВИК',
     variant: 'blue',
   },
   {
     id: 'grocery',
-    label: 'GROCERY',
+    label: 'БАКАЛЕЯ',
     variant: 'grocery',
   },
 ];
@@ -43,13 +43,13 @@ export const CAR_CATALOG = [
 export const TRACK_CATALOG = [
   {
     id: 'dusk',
-    label: 'NEON PASS',
-    blurb: 'Mountain dusk, pines, warm fog',
+    label: 'НЕОН ПАСС',
+    blurb: 'Горные сумерки, сосны, тёплый туман',
   },
   {
     id: 'miami',
-    label: 'MIAMI HEAT',
-    blurb: 'Sunny coast, palms, pastel haze',
+    label: 'МАЙАМИ',
+    blurb: 'Солнечный берег, пальмы, пастельная дымка',
   },
 ];
 
@@ -60,23 +60,21 @@ export const TRACK_CATALOG = [
 export const MUSIC_CATALOG = [
   {
     id: 'off',
-    label: 'SILENT',
-    blurb: 'No background music',
+    label: 'БЕЗ МУЗЫКИ',
+    blurb: 'Только звук мотора в гонке',
     mode: 'off',
   },
   {
     id: 'synth',
-    label: 'SYNTHWAVE',
-    blurb: 'Built-in retro pads & beat',
+    label: 'СИНТВЕЙВ',
+    blurb: 'Встроенный ретро-бит без интернета',
     mode: 'synth',
   },
   {
     id: 'vapor',
-    label: 'VAPOR RADIO',
-    blurb: 'SomaFM Vaporwaves (live stream)',
+    label: 'VAPOR РАДИО',
+    blurb: 'SomaFM Vaporwaves (нужен интернет)',
     mode: 'radio',
-    // Direct ice servers from SomaFM playlist — not the web player page
-    // (https://somafm.com/player24/station/vaporwaves is HTML UI only).
     streamUrls: [
       'https://ice6.somafm.com/vaporwaves-128-mp3',
       'https://ice2.somafm.com/vaporwaves-128-mp3',
@@ -87,8 +85,8 @@ export const MUSIC_CATALOG = [
   },
   {
     id: 'u80s',
-    label: '80s RADIO',
-    blurb: 'SomaFM Underground 80s',
+    label: 'РАДИО 80-х',
+    blurb: 'SomaFM Underground 80s (нужен интернет)',
     mode: 'radio',
     streamUrls: [
       'https://ice6.somafm.com/u80s-128-mp3',
@@ -120,6 +118,7 @@ export function setView(view) {
 }
 
 export function setGarageTab(tab) {
+  if (tab !== 'atmosphere' && tab !== 'car' && tab !== 'track') return;
   if (state.garageTab === tab) return;
   state.garageTab = tab;
   notify();

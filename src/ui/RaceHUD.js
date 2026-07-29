@@ -16,27 +16,27 @@ export class RaceHUD {
     this.el.className = 'race-ui hidden';
     this.el.innerHTML = `
       <div class="hud-top">
-        <button type="button" class="hud-back" data-action="garage">← Garage</button>
-        <div class="cam-switch panel" role="group" aria-label="Camera mode">
+        <button type="button" class="hud-back" data-action="garage">← Гараж</button>
+        <div class="cam-switch panel" role="group" aria-label="Камера">
           <button type="button" class="cam-btn" data-cam="chase">3D</button>
-          <button type="button" class="cam-btn" data-cam="overhead">Top</button>
+          <button type="button" class="cam-btn" data-cam="overhead">Сверху</button>
         </div>
-        <button type="button" class="hud-sound" data-action="mute" aria-label="Toggle sound" title="Sound">
+        <button type="button" class="hud-sound" data-action="mute" aria-label="Звук" title="Звук">
           ${ICON_ON}
         </button>
       </div>
 
       <div class="power-hud panel">
         <div class="power-row nitro-row">
-          <span class="power-label">NITRO</span>
+          <span class="power-label">НИТРО</span>
           <div class="nitro-track"><div class="nitro-fill"></div></div>
           <span class="power-hint">Shift</span>
         </div>
         <div class="power-row rocket-row">
-          <span class="power-label">ROCKETS</span>
+          <span class="power-label">РАКЕТЫ</span>
           <div class="rocket-pips" aria-live="polite"></div>
           <span class="rocket-count">0/6</span>
-          <span class="power-hint">Q left · E right</span>
+          <span class="power-hint">Q влево · E вправо</span>
         </div>
       </div>
 
@@ -48,22 +48,22 @@ export class RaceHUD {
         <div class="speedo-readout">
           <div class="gear">1</div>
           <div class="speed-value">0</div>
-          <div class="speed-unit">mph</div>
+          <div class="speed-unit">миль/ч</div>
         </div>
       </div>
       <div class="touch-controls">
         <div class="ctrl-group">
-          <button type="button" class="ctrl-btn steer" data-steer="-1" aria-label="Steer left">&lt;</button>
-          <button type="button" class="ctrl-btn steer" data-steer="1" aria-label="Steer right">&gt;</button>
+          <button type="button" class="ctrl-btn steer" data-steer="-1" aria-label="Влево">&lt;</button>
+          <button type="button" class="ctrl-btn steer" data-steer="1" aria-label="Вправо">&gt;</button>
         </div>
         <div class="ctrl-group ctrl-weapons">
           <button type="button" class="ctrl-btn action fire" data-fire="left">Q ←</button>
           <button type="button" class="ctrl-btn action fire" data-fire="right">E →</button>
-          <button type="button" class="ctrl-btn action nitro" data-nitro="1">Nitro</button>
+          <button type="button" class="ctrl-btn action nitro" data-nitro="1">Нитро</button>
         </div>
         <div class="ctrl-group">
-          <button type="button" class="ctrl-btn action brake" data-brake="1">Brake</button>
-          <button type="button" class="ctrl-btn action gas" data-gas="1">Gas</button>
+          <button type="button" class="ctrl-btn action brake" data-brake="1">Тормоз</button>
+          <button type="button" class="ctrl-btn action gas" data-gas="1">Газ</button>
         </div>
       </div>
     `;
@@ -105,8 +105,8 @@ export class RaceHUD {
     const muted = this.game.isMuted();
     this.soundBtn.classList.toggle('is-muted', muted);
     this.soundBtn.innerHTML = muted ? ICON_OFF : ICON_ON;
-    this.soundBtn.title = muted ? 'Unmute' : 'Mute';
-    this.soundBtn.setAttribute('aria-label', muted ? 'Unmute engine' : 'Mute engine');
+    this.soundBtn.title = muted ? 'Включить звук' : 'Выключить звук';
+    this.soundBtn.setAttribute('aria-label', muted ? 'Включить звук' : 'Выключить звук');
   }
 
   _renderCamMode() {

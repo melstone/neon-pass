@@ -273,9 +273,12 @@ export class RacingGame {
     await this.audio.ensure();
     await this.music.ensure();
     this.music.setMuted(this.audio.isMuted());
-    // Always (re)start so radio/synth picks up the latest Atmosphere selection
-    // on the same user gesture that unlocked audio.
-    await this.music.start();
+    if (!this.music.isActive()) {
+      await this.music.start();
+    } else {
+      // Resume 80s/radio if the first autoplay attempt was blocked
+      await this.music.applySelection(getSelectedMusic());
+    }
   }
 
   _startRace() {
@@ -312,13 +315,11 @@ export class RacingGame {
     this.clock.getDelta();
     this.audio.start();
     this.music.setIntensity(0.38);
-    void this.music.start();
   }
 
   _endRace() {
     this.audio.stop();
     this.music.setIntensity(0.55);
-    void this.music.start();
     this.combat?.dispose();
     this.combat = new CombatSystem(this.raceScene);
     if (this.traffic) {

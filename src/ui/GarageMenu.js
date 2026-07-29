@@ -13,11 +13,9 @@ import {
 import { CarPreview } from './CarPreview.js';
 
 const TABS = [
-  { id: 'round', label: 'Round' },
-  { id: 'atmosphere', label: 'Atmosphere' },
-  { id: 'car', label: 'Car' },
-  { id: 'track', label: 'Track' },
-  { id: 'view', label: 'View' },
+  { id: 'atmosphere', label: 'Атмосфера' },
+  { id: 'car', label: 'Машина' },
+  { id: 'track', label: 'Трасса' },
 ];
 
 export class GarageMenu {
@@ -58,26 +56,23 @@ export class GarageMenu {
       <div class="garage-top">
         <div class="brand panel">NEON PASS</div>
         <nav class="nav-tabs panel">${tabs}</nav>
-        <button type="button" class="start-btn" data-action="race">Start Race</button>
+        <div class="garage-top-spacer" aria-hidden="true"></div>
       </div>
       <div class="garage-stage" aria-hidden="true"></div>
+      <div class="garage-start">
+        <button type="button" class="start-btn" data-action="race">Начать игру</button>
+      </div>
       <div class="garage-body">
-        <div class="tab-panel" data-panel="round">
-          <div class="tab-placeholder panel">Choose race format and lap count. Coming soon.</div>
-        </div>
         <div class="tab-panel" data-panel="atmosphere">
-          <div class="option-hint panel">Music &amp; vibe in garage and during the race. Radio needs internet (SomaFM).</div>
+          <div class="option-hint panel">Музыка в меню и во время гонки. Радио требует интернет (SomaFM).</div>
           <div class="option-grid" data-options="music"></div>
         </div>
         <div class="tab-panel" data-panel="car">
           <div class="carousel-wrap"></div>
         </div>
         <div class="tab-panel" data-panel="track">
-          <div class="option-hint panel">Race world: lighting, sky, roadside (pines vs palms).</div>
+          <div class="option-hint panel">Мир гонки: свет, небо, обочина (сосны или пальмы).</div>
           <div class="option-grid" data-options="track"></div>
-        </div>
-        <div class="tab-panel" data-panel="view">
-          <div class="tab-placeholder panel">Adjust camera distance and chase stiffness. Coming soon — use 3D / Top in race.</div>
         </div>
       </div>
     `;
